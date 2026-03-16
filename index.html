@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>ANNISA CALCULATOR</title>
+
+    <!-- Pixel Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <style>
+        /* BODY FULL SCREEN CENTER */
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f5f5f5;
+            font-family: 'Press Start 2P', cursive;
+        }
+
+        /* CONTAINER */
+        .container {
+            width: 100%;
+            text-align: center;
+            position: relative;
+        }
+
+        /* PIXEL CAT */
+        .kucing {
+            width: 120px;
+            position: absolute;
+            top: -60px;
+            left: 0;
+            animation: jalan 6s infinite alternate linear;
+
+        }
+
+        /* ANIMASI JALAN */
+        @keyframes jalan {
+            from {
+                left: calc(50% - 200px);
+            }
+
+            to {
+                left: calc(50% + 80px);
+            }
+        }
+
+        /* KALKULATOR */
+        .calculator {
+            width: 360px;
+            margin: 20px auto;
+            background: #f7a8c4;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        /* DISPLAY PIXEL */
+        #layar {
+            width: 300px;
+            height: 60px;
+            font-size: 20px;
+            text-align: right;
+            margin-bottom: 20px;
+            border: 3px solid #444;
+            border-radius: 10px;
+            padding: 10px;
+            font-family: 'Press Start 2P', cursive;
+            background: #d8f5d0;
+        }
+
+        /* TOMBOL */
+        button {
+            width: 65px;
+            height: 55px;
+            margin: 5px;
+            font-size: 14px;
+            font-family: 'Press Start 2P', cursive;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        /* WARNA TOMBOL */
+        .operator {
+            background: #ffd27f;
+        }
+
+        .equals {
+            background: #ff6fa3;
+        }
+
+        .clear {
+            background: #ffb3b3;
+        }
+
+        /* EFEK HOVER */
+        button:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- KUCING PIXEL DI ATAS -->
+        <img class="kucing" src="kucing1.png">
+
+        <div class="calculator">
+
+            <p>ANNISA CALCULATOR</p>
+
+            <input id="layar" readonly>
+
+            <br>
+
+            <button onclick="tekanAngka('1')">1</button>
+            <button onclick="tekanAngka('2')">2</button>
+            <button onclick="tekanAngka('3')">3</button>
+            <button class="operator" onclick="tekanAngka('+')">+</button>
+
+            <br>
+
+            <button onclick="tekanAngka('4')">4</button>
+            <button onclick="tekanAngka('5')">5</button>
+            <button onclick="tekanAngka('6')">6</button>
+            <button class="operator" onclick="tekanAngka('-')">-</button>
+
+            <br>
+
+            <button onclick="tekanAngka('7')">7</button>
+            <button onclick="tekanAngka('8')">8</button>
+            <button onclick="tekanAngka('9')">9</button>
+            <button class="operator" onclick="tekanAngka('*')">*</button>
+
+            <br>
+
+            <button class="clear" onclick="clearLayar()">C</button>
+            <button onclick="tekanAngka('0')">0</button>
+            <button class="equals" onclick="hitung()">=</button>
+            <button class="operator" onclick="tekanAngka('/')">:</button>
+
+        </div>
+    </div>
+
+    <script>
+
+        function tekanAngka(angka) {
+            document.getElementById("layar").value += angka;
+        }
+
+        function clearLayar() {
+            document.getElementById("layar").value = "";
+        }
+
+        function hitung() {
+            var expression = document.getElementById("layar").value;
+
+            try {
+                var result = eval(expression);
+                document.getElementById("layar").value = result;
+            }
+            catch (error) {
+                document.getElementById("layar").value = "Error";
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>
